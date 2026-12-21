@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sakshi 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --pink-1: #ffd1e3;
+      --pink-2: #ff9ec4;
+      --rose: #e84c88;
+      --rose-dark: #c9346f;
+      --lavender: #e9d8fd;
+      --peach: #ffe1d6;
+      --cream: #fff9fb;
+      --text: #59263c;
+      --text-soft: #7f475f;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --shadow: 0 20px 60px rgba(201, 52, 111, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ffe6f0 0%, #f5e6ff 45%, #ffe9df 100%);
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--rose-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(201, 52, 111, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(201, 52, 111, 0.22);
+    }
+
+    .progress-dots {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(232, 76, 136, 0.28);
+      transition: all 0.35s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--rose);
+    }
+
+    .app {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 18px 72px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 182, 213, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+
+    .card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1,
+    h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-soft);
+      font-size: clamp(0.96rem, 2.2vw, 1.08rem);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, opacity 0.22s ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #ff7aa8, #e84c88);
+      box-shadow: 0 10px 26px rgba(232, 76, 136, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(232, 76, 136, 0.42);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-soft {
+      color: var(--rose-dark);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(232, 76, 136, 0.28);
+      box-shadow: 0 8px 20px rgba(201, 52, 111, 0.12);
+    }
+
+    .btn-soft:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--rose-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      border: 1px solid rgba(232, 76, 136, 0.18);
+    }
+
+    .hero-heart {
+      font-size: 3.4rem;
+      display: inline-block;
+      margin-bottom: 12px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      14% {
+        transform: scale(1.16);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.12);
+      }
+
+      70% {
+        transform: scale(1);
+      }
+    }
+
+    .scene-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 10px auto 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 240, 247, 0.9), rgba(246, 232, 255, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 14px rgba(201, 52, 111, 0.08);
+      overflow: hidden;
+    }
+
+    #archerySvg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .balloon-bob {
+      transform-origin: 625px 205px;
+      animation: bob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .scene-hint {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      min-height: 22px;
+    }
+
+    .teddy-wrap {
+      width: 220px;
+      margin: 0 auto 14px;
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .typing-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(232, 76, 136, 0.18);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin: 14px auto 24px;
+      max-width: 600px;
+      min-height: 118px;
+      font-size: clamp(0.98rem, 2.3vw, 1.08rem);
+      line-height: 1.7;
+      color: var(--text);
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(201, 52, 111, 0.08);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--rose);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .envelope-stage {
+      perspective: 1100px;
+      margin: 18px auto 24px;
+      max-width: 520px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 250px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f8b8d0, #f49ac0);
+      box-shadow: 0 18px 36px rgba(201, 52, 111, 0.22);
+    }
+
+    .env-letter-preview {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 16px;
+      bottom: 16px;
+      border-radius: 12px;
+      background: #fffdf9;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Caveat", cursive;
+      font-size: 1.7rem;
+      color: var(--rose-dark);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .env-pocket::before,
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .env-pocket::before {
+      left: 0;
+      border-left: 210px solid #fbc7db;
+      border-top: 130px solid transparent;
+      border-bottom: 120px solid #fbc7db;
+    }
+
+    .env-pocket::after {
+      right: 0;
+      border-right: 210px solid #f9bad2;
+      border-top: 130px solid transparent;
+      border-bottom: 120px solid #f9bad2;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 210px solid transparent;
+      border-right: 210px solid transparent;
+      border-top: 142px solid #f38eb7;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 8px rgba(201, 52, 111, 0.16));
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff7ea9, #d6336c);
+      color: #fff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 6px 14px rgba(169, 30, 82, 0.35);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .envelope.open .env-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope.open .env-letter-preview {
+      transform: translateY(-76px);
+    }
+
+    .letter-paper {
+      display: none;
+      max-width: 580px;
+      margin: 22px auto 24px;
+      padding: 28px 26px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf9, #fff5f8);
+      border: 1px solid rgba(232, 76, 136, 0.22);
+      box-shadow: 0 16px 40px rgba(201, 52, 111, 0.15);
+      text-align: left;
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.38rem, 3.2vw, 1.65rem);
+      line-height: 1.58;
+      color: #5d2b3e;
+      white-space: pre-wrap;
+      animation: unfoldLetter 0.7s ease forwards;
+    }
+
+    @keyframes unfoldLetter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Screen 5: Final Yes/No Arena */
+    .choice-arena {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      height: 170px;
+      margin: 18px auto 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px dashed rgba(232, 76, 136, 0.25);
+      overflow: hidden;
+    }
+
+    #yesBtn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(calc(-100% - 14px), -50%);
+      z-index: 2;
+    }
+
+    #yesBtn.nudge-glow {
+      animation: yesPulse 0.9s ease-in-out infinite;
+      box-shadow: 0 0 0 8px rgba(255, 122, 168, 0.28), 0 14px 32px rgba(232, 76, 136, 0.45);
+    }
+
+    @keyframes yesPulse {
+
+      0%,
+      100% {
+        transform: translate(calc(-100% - 14px), -50%) scale(1);
+      }
+
+      50% {
+        transform: translate(calc(-100% - 14px), -50%) scale(1.09);
+      }
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(14px, -50%);
+      z-index: 3;
+      transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s ease;
+    }
+
+    /* Flying Persuasive Message Layer */
+    .fly-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+      overflow: hidden;
+    }
+
+    .fly-message {
+      position: fixed;
+      left: 50%;
+      bottom: 22%;
+      transform: translateX(-50%) translateY(0) scale(0.92);
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff, #ffe6f0);
+      border: 1.5px solid rgba(232, 76, 136, 0.42);
+      color: var(--rose-dark);
+      font-weight: 600;
+      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+      box-shadow: 0 14px 34px rgba(201, 52, 111, 0.28);
+      white-space: nowrap;
+      animation: flyUpFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flyUpFade {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(18px) scale(0.88);
+      }
+
+      18% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-16px) scale(1.03);
+      }
+
+      75% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-135px) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-210px) scale(0.95);
+      }
+    }
+
+    .response-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(232, 76, 136, 0.22);
+      animation: unfoldLetter 0.55s ease forwards;
+    }
+
+    .response-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    .reply-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(232, 76, 136, 0.32);
+      text-align: left;
+    }
+
+    .reply-section h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .reply-section p.reply-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(232, 76, 136, 0.28);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reply-textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(232, 76, 136, 0.14);
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .reply-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 20px;
+      color: var(--rose-dark);
+      font-weight: 500;
+    }
+
+    .reply-note-hint {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--text-soft);
+      opacity: 0.85;
+    }
+
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+
+      .envelope {
+        max-width: 300px;
+        height: 190px;
+      }
+
+      .env-pocket::before {
+        border-left-width: 150px;
+        border-top-width: 98px;
+        border-bottom-width: 92px;
+      }
+
+      .env-pocket::after {
+        border-right-width: 150px;
+        border-top-width: 98px;
+        border-bottom-width: 92px;
+      }
+
+      .env-flap {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-top-width: 106px;
+      }
+
+      .env-seal {
+        top: 84px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+      }
+
+      .choice-arena {
+        height: 190px;
+      }
+
+      .fly-message {
+        white-space: normal;
+        max-width: 88vw;
+        text-align: center;
+      }
+
+      .reply-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="burstCanvas"></canvas>
+  <div id="flyLayer" class="fly-layer" aria-live="polite"></div>
+
+  <button id="musicBtn" class="music-btn" aria-label="Toggle Background Music">
+    <span id="musicIcon">🔇</span>
+    <span id="musicLabel">Music Off</span>
+  </button>
+
+  <main class="app">
+    <!-- SCREEN 1: Welcome -->
+    <section id="screen-1" class="screen active visible">
+      <div class="card">
+        <div class="welcome-badge">A Little Surprise For You</div>
+        <div class="hero-heart">💗</div>
+        <h1>Hey Sakshi… I have something special for you 💗</h1>
+        <p class="subtitle">
+          Take a tiny pause, turn on the soft music if you’d like, and open this little corner made just for you.
+        </p>
+        <button id="openSurpriseBtn" class="btn btn-primary">
+          Open Your Surprise ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Balloon + Bow & Arrow -->
+    <section id="screen-2" class="screen">
+      <div class="card">
+        <h2>Aim & Pop the Balloon 💘</h2>
+        <p class="subtitle">
+          Click the button below to shoot the arrow and unlock what’s waiting inside.
+        </p>
+
+        <div class="scene-wrap">
+          <svg id="archerySvg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Cute archer aiming at a pink balloon">
+            <defs>
+              <radialGradient id="balloonGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffd6e7" />
+                <stop offset="55%" stop-color="#ff77aa" />
+                <stop offset="100%" stop-color="#e03a7a" />
+              </radialGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#d6336c" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <g fill="rgba(255,255,255,0.75)">
+              <ellipse cx="180" cy="82" rx="46" ry="18" />
+              <ellipse cx="212" cy="76" rx="28" ry="16" />
+              <ellipse cx="520" cy="70" rx="52" ry="19" />
+              <ellipse cx="556" cy="64" rx="30" ry="15" />
+            </g>
+
+            <line x1="210" y1="205" x2="572" y2="205" stroke="rgba(232,76,136,0.2)" stroke-width="2"
+              stroke-dasharray="6 8" />
+            <path d="M0 370 Q400 340 800 370 L800 420 L0 420 Z" fill="rgba(255, 198, 222, 0.45)" />
+
+            <g id="archer" transform="translate(85, 150)">
+              <ellipse cx="52" cy="212" rx="38" ry="10" fill="rgba(201,52,111,0.12)" />
+              <rect x="34" y="148" width="14" height="58" rx="7" fill="#5b3450" />
+              <rect x="56" y="148" width="14" height="58" rx="7" fill="#5b3450" />
+              <rect x="24" y="72" width="56" height="86" rx="22" fill="#ff9ec4" />
+              <path
+                d="M52 120 C52 120 39 111 39 103 C39 98 43 95 47 95 C49.5 95 51.3 96.6 52 98.4 C52.7 96.6 54.5 95 57 95 C61 95 65 98 65 103 C65 111 52 120 52 120 Z"
+                fill="#fff" opacity="0.9" />
+              <circle cx="52" cy="40" r="28" fill="#ffd9c4" />
+              <path d="M24 38 C24 14 80 14 80 38 C76 26 62 22 52 24 C42 22 28 26 24 38 Z" fill="#4f2d3f" />
+              <circle cx="44" cy="42" r="3" fill="#4f2d3f" />
+              <circle cx="62" cy="42" r="3" fill="#4f2d3f" />
+              <ellipse cx="38" cy="50" rx="5" ry="3" fill="#ff9eb5" opacity="0.7" />
+              <ellipse cx="68" cy="50" rx="5" ry="3" fill="#ff9eb5" opacity="0.7" />
+              <path d="M48 52 Q53 56 58 52" stroke="#b04a6b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+              <path d="M72 86 L122 55" stroke="#ffd9c4" stroke-width="11" stroke-linecap="round" />
+              <path id="pullArm" d="M62 94 L106 55" stroke="#ffd9c4" stroke-width="10" stroke-linecap="round" />
+
+              <g id="bowGroup" transform="translate(108, 0)">
+                <path d="M6 0 C48 34 48 76 6 110" fill="none" stroke="#b95c84" stroke-width="6"
+                  stroke-linecap="round" />
+                <path id="bowString" d="M6 0 L6 55 L6 110" fill="none" stroke="#fff" stroke-width="2.5" />
+              </g>
+            </g>
+
+            <g id="arrowGroup" transform="translate(185, 205)">
+              <line x1="-45" y1="0" x2="28" y2="0" stroke="#9e4d6f" stroke-width="4" stroke-linecap="round" />
+              <path d="M22 -9 L40 0 L22 9 L26 0 Z" fill="#e84c88" />
+              <path d="M-45 0 L-56 -8 L-48 0 L-56 8 Z" fill="#ff9ec4" />
+              <path d="M-36 0 L-44 -7 L-38 0 L-44 7 Z" fill="#ffd1e3" />
+            </g>
+
+            <g id="balloonGroup" class="balloon-bob" filter="url(#softShadow)">
+              <path d="M625 268 Q616 300 630 330 Q640 352 624 372" fill="none" stroke="#c96b90" stroke-width="2.5"
+                stroke-linecap="round" />
+              <polygon points="619,268 631,268 625,259" fill="#e03a7a" />
+              <ellipse cx="625" cy="205" rx="52" ry="59" fill="url(#balloonGrad)" />
+              <ellipse cx="606" cy="182" rx="11" ry="19" transform="rotate(-18 606 182)"
+                fill="rgba(255,255,255,0.48)" />
+              <path
+                d="M625 218 C625 218 609 207 609 198 C609 192 614 188 619 188 C622 188 624 190 625 192 C626 190 628 188 631 188 C636 188 641 192 641 198 C641 207 625 218 625 218 Z"
+                fill="rgba(255,255,255,0.85)" />
+            </g>
+
+            <g id="popFlash" opacity="0" transform="translate(625, 205)">
+              <circle r="10" fill="#fff" opacity="0.9" />
+              <g stroke="#ff5c99" stroke-width="4" stroke-linecap="round">
+                <line x1="0" y1="-22" x2="0" y2="-56" />
+                <line x1="0" y1="22" x2="0" y2="56" />
+                <line x1="-22" y1="0" x2="-56" y2="0" />
+                <line x1="22" y1="0" x2="56" y2="0" />
+                <line x1="-16" y1="-16" x2="-40" y2="-40" />
+                <line x1="16" y1="-16" x2="40" y2="-40" />
+                <line x1="-16" y1="16" x2="-40" y2="40" />
+                <line x1="16" y1="16" x2="40" y2="40" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <p id="sceneHint" class="scene-hint">Ready when you are, Sakshi 💗</p>
+        <button id="shootBtn" class="btn btn-primary">Shoot the Arrow 🏹</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Teddy Bear Surprise -->
+    <section id="screen-3" class="screen">
+      <div class="card">
+        <h2>A Warm Teddy Hug For You 🧸</h2>
+        <div class="teddy-wrap">
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Cute teddy bear holding a heart">
+            <circle cx="62" cy="56" r="26" fill="#c68b59" />
+            <circle cx="62" cy="56" r="14" fill="#f3c6a5" />
+            <circle cx="158" cy="56" r="26" fill="#c68b59" />
+            <circle cx="158" cy="56" r="14" fill="#f3c6a5" />
+            <ellipse cx="110" cy="158" rx="58" ry="50" fill="#c68b59" />
+            <ellipse cx="110" cy="162" rx="36" ry="30" fill="#f3c6a5" />
+            <circle cx="110" cy="92" r="52" fill="#c68b59" />
+            <ellipse cx="110" cy="108" rx="22" ry="16" fill="#f3c6a5" />
+            <ellipse cx="110" cy="101" rx="7" ry="5" fill="#4e2e20" />
+            <path d="M100 112 Q110 120 120 112" stroke="#4e2e20" stroke-width="2.6" fill="none"
+              stroke-linecap="round" />
+            <circle cx="88" cy="84" r="6" fill="#3a2016" />
+            <circle cx="86" cy="82" r="2" fill="#fff" />
+            <circle cx="132" cy="84" r="6" fill="#3a2016" />
+            <circle cx="130" cy="82" r="2" fill="#fff" />
+            <ellipse cx="74" cy="100" rx="8" ry="4.5" fill="#ff9bb5" opacity="0.7" />
+            <ellipse cx="146" cy="100" rx="8" ry="4.5" fill="#ff9bb5" opacity="0.7" />
+            <ellipse cx="64" cy="150" rx="18" ry="26" transform="rotate(28 64 150)" fill="#c68b59" />
+            <ellipse cx="156" cy="150" rx="18" ry="26" transform="rotate(-28 156 150)" fill="#c68b59" />
+            <path
+              d="M110 184 C110 184 74 162 74 140 C74 127 84 119 95 119 C102 119 107 123 110 128 C113 123 118 119 125 119 C136 119 146 127 146 140 C146 162 110 184 110 184 Z"
+              fill="#ff4d88" />
+            <path d="M90 132 C86 135 84 140 85 144" stroke="rgba(255,255,255,0.65)" stroke-width="3" fill="none"
+              stroke-linecap="round" />
+            <ellipse cx="76" cy="198" rx="18" ry="12" fill="#b47849" />
+            <ellipse cx="144" cy="198" rx="18" ry="12" fill="#b47849" />
+          </svg>
+        </div>
+
+        <div class="typing-box">
+          <span id="teddyTyped"></span><span id="teddyCursor" class="cursor"></span>
+        </div>
+
+        <button id="toLetterBtn" class="btn btn-primary">Read My Secret Letter 💌</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Secret Love Letter -->
+    <section id="screen-4" class="screen">
+      <div class="card">
+        <h2>A Secret Letter For Sakshi 💌</h2>
+        <p class="subtitle">Click the envelope seal to unfold the letter inside.</p>
+
+        <div class="envelope-stage">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open love letter">
+            <div class="env-back"></div>
+            <div class="env-letter-preview">For Sakshi 💗</div>
+            <div class="env-pocket"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">❤️</div>
+          </div>
+        </div>
+
+        <div id="letterPaper" class="letter-paper"></div>
+
+        <button id="toFinalBtn" class="btn btn-primary" style="display: none;">
+          Continue to the Final Question 🥺
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Final Yes/No + Local Reply Note -->
+    <section id="screen-5" class="screen">
+      <div class="card">
+        <h2>Can you forgive me, Sakshi? 🥺❤️</h2>
+        <p class="subtitle">
+          No pressure at all—your feelings always come first.
+        </p>
+
+        <div id="choiceArena" class="choice-arena">
+          <button id="yesBtn" class="btn btn-primary">YES 💗</button>
+          <button id="noBtn" class="btn btn-soft">NO 😢</button>
+        </div>
+
+        <div id="responsePanel" class="response-panel">
+          <div id="responseEmoji" class="response-emoji"></div>
+          <h3 id="responseTitle" style="font-family:'Playfair Display',serif; margin-bottom:8px;"></h3>
+          <p id="responseText" style="color:var(--text-soft); line-height:1.65;"></p>
+        </div>
+
+        <!-- Option 4: Local Draft + Copy / Download Note -->
+        <div class="reply-section">
+          <h3>Send Me a Reply 💌</h3>
+          <p class="reply-sub">
+            Write whatever is in your heart. It auto-saves on your device, and you can copy it or download it as a
+            little note to share whenever you’re ready.
+          </p>
+          <textarea id="replyInput" class="reply-textarea" placeholder="Type your reply here, Sakshi..."></textarea>
+
+          <div class="reply-actions">
+            <button id="copyReplyBtn" class="btn btn-primary">Copy Reply 📋</button>
+            <button id="downloadReplyBtn" class="btn btn-soft">Download Note (.txt) 💾</button>
+          </div>
+          <div id="replyStatus" class="reply-status"></div>
+          <p class="reply-note-hint">100% private — nothing is sent over the internet automatically.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="progress-dots" aria-label="Progress">
+    <span class="dot active" data-step="1"></span>
+    <span class="dot" data-step="2"></span>
+    <span class="dot" data-step="3"></span>
+    <span class="dot" data-step="4"></span>
+    <span class="dot" data-step="5"></span>
+  </nav>
+
+  <script>
+    const screens = document.querySelectorAll(".screen");
+    const dots = document.querySelectorAll(".dot");
+
+    function goToScreen(stepNumber) {
+      screens.forEach((s) => {
+        s.classList.remove("visible");
+        setTimeout(() => s.classList.remove("active"), 320);
+      });
+
+      dots.forEach((d) => {
+        d.classList.toggle("active", Number(d.dataset.step) === stepNumber);
+      });
+
+      setTimeout(() => {
+        const target = document.getElementById(`screen-${stepNumber}`);
+        if (!target) return;
+        target.classList.add("active");
+        requestAnimationFrame(() => {
+          target.classList.add("visible");
+        });
+
+        if (stepNumber === 3) startTeddyTyping();
+      }, 340);
+    }
+
+    /* Music */
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+
+    const melody = [
+      523.25, 659.25, 783.99, 659.25,
+      493.88, 659.25, 783.99, 659.25,
+      440.00, 523.25, 659.25, 523.25,
+      493.88, 587.33, 783.99, 587.33
+    ];
+    let noteIndex = 0;
+
+    function playNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.95);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (isMusicPlaying) return;
+
+      isMusicPlaying = true;
+      musicIcon.textContent = "🎵";
+      musicLabel.textContent = "Music On";
+
+      playNote(melody[noteIndex % melody.length]);
+      noteIndex++;
+      musicInterval = setInterval(() => {
+        playNote(melody[noteIndex % melody.length]);
+        noteIndex++;
+      }, 580);
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(musicInterval);
+      musicInterval = null;
+      musicIcon.textContent = "🔇";
+      musicLabel.textContent = "Music Off";
+    }
+
+    musicBtn.addEventListener("click", () => (isMusicPlaying ? stopMusic() : startMusic()));
+
+    /* Ambient & Burst Canvas */
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const aCtx = ambientCanvas.getContext("2d");
+    const burstCanvas = document.getElementById("burstCanvas");
+    const bCtx = burstCanvas.getContext("2d");
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      burstCanvas.width = window.innerWidth;
+      burstCanvas.height = window.innerHeight;
+    }
+    resizeCanvases();
+    window.addEventListener("resize", resizeCanvases);
+
+    const ambientItems = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: 6 + Math.random() * 10,
+      speedY: 0.4 + Math.random() * 0.9,
+      speedX: (Math.random() - 0.5) * 0.6,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.02,
+      type: i % 3 === 0 ? "heart" : i % 3 === 1 ? "petal" : "sparkle",
+      alpha: 0.35 + Math.random() * 0.45
+    }));
+
+    function drawHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.3);
+      ctx.bezierCurveTo(-size, -size * 0.4, -size * 0.5, -size, 0, -size * 0.4);
+      ctx.bezierCurveTo(size * 0.5, -size, size, -size * 0.4, 0, size * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      for (const item of ambientItems) {
+        item.y -= item.type === "petal" ? -item.speedY * 0.9 : item.speedY;
+        item.x += item.speedX + Math.sin(item.rot) * 0.25;
+        item.rot += item.rotSpeed;
+
+        if (item.type === "petal" && item.y > ambientCanvas.height + 20) {
+          item.y = -20;
+          item.x = Math.random() * ambientCanvas.width;
+        } else if (item.type !== "petal" && item.y < -20) {
+          item.y = ambientCanvas.height + 20;
+          item.x = Math.random() * ambientCanvas.width;
+        }
+
+        if (item.type === "heart") {
+          drawHeart(aCtx, item.x, item.y, item.size, "#ff7aa8", item.alpha);
+        } else if (item.type === "petal") {
+          aCtx.save();
+          aCtx.translate(item.x, item.y);
+          aCtx.rotate(item.rot);
+          aCtx.globalAlpha = item.alpha;
+          aCtx.fillStyle = "#f9a8c9";
+          aCtx.beginPath();
+          aCtx.ellipse(0, 0, item.size * 0.65, item.size * 0.35, 0, 0, Math.PI * 2);
+          aCtx.fill();
+          aCtx.restore();
+        } else {
+          aCtx.save();
+          aCtx.translate(item.x, item.y);
+          aCtx.globalAlpha = item.alpha * (0.5 + 0.5 * Math.sin(item.rot * 4));
+          aCtx.fillStyle = "#ffffff";
+          aCtx.beginPath();
+          aCtx.arc(0, 0, item.size * 0.24, 0, Math.PI * 2);
+          aCtx.fill();
+          aCtx.restore();
+        }
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+    animateAmbient();
+
+    let burstParticles = [];
+    const burstColors = ["#ff4d88", "#ff85b3", "#ffd1e3", "#c084fc", "#ffe066", "#ffffff"];
+
+    function spawnBurst(x, y, count = 75) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        burstParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 5 + Math.random() * 8,
+          color: burstColors[Math.floor(Math.random() * burstColors.length)],
+          alpha: 1,
+          heart: Math.random() > 0.35,
+          gravity: 0.14
+        });
+      }
+    }
+
+    function animateBurst() {
+      bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+      burstParticles = burstParticles.filter((p) => p.alpha > 0.02);
+      for (const p of burstParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= 0.015;
+        if (p.heart) drawHeart(bCtx, p.x, p.y, p.size, p.color, p.alpha);
+        else {
+          bCtx.save();
+          bCtx.globalAlpha = p.alpha;
+          bCtx.fillStyle = p.color;
+          bCtx.fillRect(p.x, p.y, p.size * 0.7, p.size * 0.45);
+          bCtx.restore();
+        }
+      }
+      requestAnimationFrame(animateBurst);
+    }
+    animateBurst();
+
+    /* Screen 1 -> 2 */
+    document.getElementById("openSurpriseBtn").addEventListener("click", () => {
+      startMusic();
+      goToScreen(2);
+    });
+
+    /* Screen 2: Bow & Arrow */
+    const shootBtn = document.getElementById("shootBtn");
+    const bowString = document.getElementById("bowString");
+    const pullArm = document.getElementById("pullArm");
+    const arrowGroup = document.getElementById("arrowGroup");
+    const balloonGroup = document.getElementById("balloonGroup");
+    const popFlash = document.getElementById("popFlash");
+    const sceneHint = document.getElementById("sceneHint");
+    let hasShot = false;
+
+    shootBtn.addEventListener("click", () => {
+      if (hasShot) return;
+      hasShot = true;
+      shootBtn.disabled = true;
+      sceneHint.textContent = "Pulling back the bow…";
+
+      const pullStart = performance.now();
+      const pullDuration = 420;
+      function animatePull(now) {
+        const t = Math.min((now - pullStart) / pullDuration, 1);
+        const pull = t * 28;
+        bowString.setAttribute("d", `M6 0 L${6 - pull} 55 L6 110`);
+        pullArm.setAttribute("d", `M62 94 L${106 - pull} 55`);
+        arrowGroup.setAttribute("transform", `translate(${185 - pull}, 205)`);
+        if (t < 1) requestAnimationFrame(animatePull);
+        else launchArrow();
+      }
+      requestAnimationFrame(animatePull);
+    });
+
+    function launchArrow() {
+      sceneHint.textContent = "Whoosh! Straight to the balloon… 💘";
+      bowString.setAttribute("d", "M6 0 L6 55 L6 110");
+      pullArm.setAttribute("d", "M62 94 L106 55");
+
+      const startX = 157;
+      const targetX = 538;
+      const flightDuration = 580;
+      const flightStart = performance.now();
+
+      function animateFlight(now) {
+        const t = Math.min((now - flightStart) / flightDuration, 1);
+        const eased = 1 - Math.pow(1 - t, 2);
+        arrowGroup.setAttribute("transform", `translate(${startX + (targetX - startX) * eased}, 205)`);
+        if (t < 1) requestAnimationFrame(animateFlight);
+        else triggerBalloonPop();
+      }
+      requestAnimationFrame(animateFlight);
+    }
+
+    function triggerBalloonPop() {
+      balloonGroup.style.transition = "transform 0.14s ease, opacity 0.14s ease";
+      balloonGroup.style.transformOrigin = "625px 205px";
+      balloonGroup.style.transform = "scale(1.22)";
+      balloonGroup.style.opacity = "0";
+      popFlash.setAttribute("opacity", "1");
+      setTimeout(() => popFlash.setAttribute("opacity", "0"), 260);
+
+      const rect = document.getElementById("archerySvg").getBoundingClientRect();
+      spawnBurst(rect.left + (625 / 800) * rect.width, rect.top + (205 / 420) * rect.height, 85);
+      sceneHint.textContent = "Pop!! 💗 Opening your teddy surprise…";
+      setTimeout(() => goToScreen(3), 1200);
+    }
+
+    /* Screen 3: Teddy Typing */
+    const teddyMessage =
+      "I'm really sorry, Sakshi. I never wanted to hurt you. You are special to me, and I genuinely want to make things right. Please give me a chance to make you smile again. ❤️";
+    let teddyTypedStarted = false;
+
+    function startTeddyTyping() {
+      if (teddyTypedStarted) return;
+      teddyTypedStarted = true;
+      const target = document.getElementById("teddyTyped");
+      let i = 0;
+      function typeChar() {
+        if (i < teddyMessage.length) {
+          target.textContent += teddyMessage[i];
+          i++;
+          setTimeout(typeChar, 34);
+        }
+      }
+      typeChar();
+    }
+    document.getElementById("toLetterBtn").addEventListener("click", () => goToScreen(4));
+
+    /* Screen 4: Envelope */
+    const envelope = document.getElementById("envelope");
+    const letterPaper = document.getElementById("letterPaper");
+    const toFinalBtn = document.getElementById("toFinalBtn");
+    let letterOpened = false;
+
+    const fullLetter = `Dear Sakshi,
+
+Sometimes words are not enough to express how sorry I am. I know I may have hurt you, and I genuinely regret that.
+
+I don't expect everything to become okay instantly. I just want you to know that you matter to me, and I am willing to understand, listen, and improve.
+
+I hope you can forgive me.
+
+With care ❤️`;
+
+    function openEnvelope() {
+      if (letterOpened) return;
+      letterOpened = true;
+      envelope.classList.add("open");
+      setTimeout(() => {
+        letterPaper.style.display = "block";
+        letterPaper.textContent = fullLetter;
+        toFinalBtn.style.display = "inline-flex";
+      }, 650);
+    }
+
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+    toFinalBtn.addEventListener("click", () => goToScreen(5));
+
+    /* Screen 5: Playful NO Dodge + Flying Persuasive Messages */
+    const choiceArena = document.getElementById("choiceArena");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const flyLayer = document.getElementById("flyLayer");
+    const responsePanel = document.getElementById("responsePanel");
+    const responseEmoji = document.getElementById("responseEmoji");
+    const responseTitle = document.getElementById("responseTitle");
+    const responseText = document.getElementById("responseText");
+
+    const persuadeMessages = [
+      "Are you sure, Sakshi? Ek chance de do na 🥺💗",
+      "Teddy bhi sad ho gaya… YES dabao na 🧸💔",
+      "Itna gussa? Ek chhoti si smile ke liye YES 🌹✨",
+      "Promise aage se aur zyada care karunga 🫶💗",
+      "Dil se sorry… please YES bol do na 🥺❤️"
+    ];
+    let persuadeIndex = 0;
+
+    function spawnFlyingMessage(msg) {
+      const el = document.createElement("div");
+      el.className = "fly-message";
+      el.textContent = msg;
+      flyLayer.appendChild(el);
+      setTimeout(() => el.remove(), 2250);
+    }
+
+    function moveNoButtonAway(pointerX, pointerY) {
+      const arenaRect = choiceArena.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+      const pad = 12;
+
+      const maxX = Math.max(pad, arenaRect.width - btnW - pad);
+      const maxY = Math.max(pad, arenaRect.height - btnH - pad);
+
+      let bestX = pad;
+      let bestY = pad;
+      let bestScore = -1;
+
+      for (let i = 0; i < 18; i++) {
+        const candX = pad + Math.random() * (maxX - pad);
+        const candY = pad + Math.random() * (maxY - pad);
+
+        const candLeft = arenaRect.left + candX;
+        const candTop = arenaRect.top + candY;
+        const candCenterX = candLeft + btnW / 2;
+        const candCenterY = candTop + btnH / 2;
+
+        // Avoid overlapping YES button
+        const overlapsYes =
+          candLeft < yesRect.right + 12 &&
+          candLeft + btnW > yesRect.left - 12 &&
+          candTop < yesRect.bottom + 10 &&
+          candTop + btnH > yesRect.top - 10;
+
+        if (overlapsYes) continue;
+
+        const distPointer =
+          typeof pointerX === "number"
+            ? Math.hypot(candCenterX - pointerX, candCenterY - pointerY)
+            : 120;
+
+        if (distPointer > bestScore) {
+          bestScore = distPointer;
+          bestX = candX;
+          bestY = candY;
+        }
+      }
+
+      noBtn.style.transform = "none";
+      noBtn.style.left = `${bestX}px`;
+      noBtn.style.top = `${bestY}px`;
+    }
+
+    // Dodge whenever cursor gets close inside the arena
+    choiceArena.addEventListener("pointermove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      if (dist < 95) {
+        moveNoButtonAway(e.clientX, e.clientY);
+      }
+    });
+
+    noBtn.addEventListener("pointerenter", (e) => moveNoButtonAway(e.clientX, e.clientY));
+    noBtn.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      moveNoButtonAway(t ? t.clientX : undefined, t ? t.clientY : undefined);
+    }, { passive: true });
+
+    noBtn.addEventListener("click", (e) => {
+      moveNoButtonAway(e.clientX, e.clientY);
+      const msg = persuadeMessages[persuadeIndex % persuadeMessages.length];
+      persuadeIndex++;
+      spawnFlyingMessage(msg);
+
+      // Highlight YES button so she notices it
+      yesBtn.classList.add("nudge-glow");
+      setTimeout(() => yesBtn.classList.remove("nudge-glow"), 2400);
+
+      // Also show respectful note below
+      responsePanel.style.display = "block";
+      responseEmoji.textContent = "💗";
+      responseTitle.textContent = "That's okay, Sakshi.";
+      responseText.textContent =
+        "That's okay, Sakshi. Take your time. I'll respect your feelings. ❤️";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      const rect = yesBtn.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 110);
+      setTimeout(() => spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 50), 250);
+      setTimeout(() => spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 50), 450);
+
+      spawnFlyingMessage("Yay!! Thank you Sakshi, you made my day 💗🌹");
+
+      responsePanel.style.display = "block";
+      responseEmoji.textContent = "🧸🌹💗";
+      responseTitle.textContent = "Thank you so much, Sakshi! ❤️";
+      responseText.textContent =
+        "You just made my whole day brighter. I promise to listen better, care more, and always treasure your smile.";
+    });
+
+    /* Option 4: Local Draft + Copy / Download */
+    const STORAGE_KEY = "sakshi_apology_reply_draft";
+    const replyInput = document.getElementById("replyInput");
+    const copyReplyBtn = document.getElementById("copyReplyBtn");
+    const downloadReplyBtn = document.getElementById("downloadReplyBtn");
+    const replyStatus = document.getElementById("replyStatus");
+
+    const savedDraft = localStorage.getItem(STORAGE_KEY);
+    if (savedDraft) replyInput.value = savedDraft;
+
+    replyInput.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_KEY, replyInput.value);
+      replyStatus.textContent = "";
+    });
+
+    copyReplyBtn.addEventListener("click", async () => {
+      const text = replyInput.value.trim();
+      if (!text) {
+        replyStatus.textContent = "Please write a short message first 💌";
+        replyInput.focus();
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        replyStatus.textContent = "Copied! You can paste and send it whenever you're ready 💗";
+      } catch {
+        replyInput.select();
+        document.execCommand("copy");
+        replyStatus.textContent = "Copied! You can paste and send it whenever you're ready 💗";
+      }
+    });
+
+    downloadReplyBtn.addEventListener("click", () => {
+      const text = replyInput.value.trim();
+      if (!text) {
+        replyStatus.textContent = "Please write a short message first 💌";
+        replyInput.focus();
+        return;
+      }
+      const content = `Sakshi's Reply 💌\nDate: ${new Date().toLocaleString()}\n\n${text}\n`;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "sakshi-reply.txt";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      replyStatus.textContent = "Saved as sakshi-reply.txt on your device 💾💗";
+    });
+  </script>
+</body>
+
+</html>
